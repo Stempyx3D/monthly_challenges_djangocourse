@@ -1,0 +1,23 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Monthly Challenges{% endblock title %}</title>
+    <link rel='stylesheet' href=" {% static 'styles.css' %}">
+    {% block styles %}{% endblock styles%}
+</head>
+<body>
+    {% include "challenges/includes/header.html" with months=months %}
+    {% block content %}
+        <p>Here you can find your monthly challenges. Click on the month to see the challenge for that month.</p>
+        <a href="{% url 'index' %}">Monthly challenges</a>
+    {% endblock content %}
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'challenges/challenges.css' %}">
+    <link rel="stylesheet" href="{% static 'challenges/include/header.css' %}">
+{% endblock styles %}
+
+{% block title %}Monthly Challenges{% endblock title %}
+
+{% block content%}
+    <h1>Monthly Challenges</h1>
+    <ul>
+        {% for month in months %}
+            <li><a href="{% url 'month-by-name' month %}">{{ month }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock content %}
+
+
+
+
+

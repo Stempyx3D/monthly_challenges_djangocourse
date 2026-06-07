@@ -1,0 +1,15 @@
+{% block header %}
+    <header>
+        <div inline style="display: flex; align-items: center; justify-content: space-between; text-size: 16px; width: 100%;">
+            <h1>Your Monthly Challenges:</h1>
+            <a href="{% url 'index' %}">Monthly challenges</a>
+            <div>
+                {% block header-content %}
+                    {% for month in months %}
+                        <a href="{% url 'month-by-name' month %}">{{ month }}</a>
+                    {% endfor %}
+                {% endblock header-content %}
+            </div>
+        </div>
+    </header>
+{% endblock header %}
